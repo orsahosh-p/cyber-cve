@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Account</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/common.js"></script>
+</head>
+<body class="pending">
+  <canvas id="rain" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="slash">&gt;_</span>&nbsp;cyber<span class="slash">/</span>cve<span class="cursor" aria-hidden="true"></span>
+    </div>
+    <nav class="nav"></nav>
+  </header>
+
+  <main class="page">
+    <div id="notices" class="notices"></div>
+
+    <section class="card">
+      <div class="card-head">
+        <div id="username" class="account-name"></div>
+        <div class="toolbar">
+          <span id="role" class="tag default"></span>
+        </div>
+      </div>
+      <div id="usage" class="kpis kpis-3"></div>
+    </section>
+
+
+    <section class="card">
+      <div class="card-head">
+        <div><h2>E-mail</h2><p id="email-meta" class="muted"></p></div>
+        <div class="toolbar">
+          <span id="email-state" class="tag"></span>
+          <button id="email-resend" class="ghost small" type="button">Resend link</button>
+          <button id="email-open" class="ghost small" type="button">Change</button>
+        </div>
+      </div>
+      <form id="email-form" hidden>
+        <div class="password-grid">
+          <input id="new-email" type="email" placeholder="new e-mail" autocomplete="email" required>
+          <input id="email-password" type="password" placeholder="password" autocomplete="current-password" required>
+          <button class="primary" type="submit">Save</button>
+          <button id="email-cancel" class="ghost" type="button">×</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div><h2>Sign-in</h2><p class="muted">Password and the devices you are signed in on</p></div>
+        <div class="toolbar">
+          <button id="password-open" class="ghost small" type="button">Change password</button>
+          <button id="sessions-end" class="ghost small" type="button">Sign out other devices</button>
+        </div>
+      </div>
+      <form id="password-form" hidden>
+        <div class="password-grid">
+          <input id="old-password" type="password" placeholder="current password" autocomplete="current-password" required>
+          <input id="new-password" type="password" placeholder="new password" autocomplete="new-password" minlength="10" required>
+          <button class="primary" type="submit">Save</button>
+          <button id="password-cancel" class="ghost" type="button">×</button>
+        </div>
+        <p class="muted field-hint">At least 10 characters, not a common password and not your username.</p>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div><h2>API key</h2><p id="key-meta" class="muted key-meta"></p></div>
+        <div class="toolbar">
+          <button id="key-create" class="ghost small" type="button"></button>
+          <button id="key-revoke" class="ghost small danger" type="button">Revoke</button>
+        </div>
+      </div>
+      <div id="key"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Two-factor</h2>
+        <div class="toolbar">
+          <span id="tfa-state" class="tag"></span>
+          <button id="tfa-toggle" class="ghost small" type="button"></button>
+        </div>
+      </div>
+      <form id="tfa-form" class="tfa" hidden>
+        <div id="tfa-setup"></div>
+        <div class="password-grid">
+          <input id="tfa-password" type="password" placeholder="password" autocomplete="current-password">
+          <input id="tfa-code" type="text" inputmode="numeric" maxlength="6" placeholder="6-digit code" autocomplete="one-time-code" required>
+          <button class="primary" type="submit">Confirm</button>
+          <button id="tfa-cancel" class="ghost" type="button">×</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2>Activity</h2></div>
+      <div id="activity" class="activity"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Data</h2>
+        <div class="toolbar">
+          <a class="button ghost small" href="/auth/me/export" download>Export</a>
+          <button id="delete-account" class="ghost small danger" type="button">Delete account</button>
+        </div>
+      </div>
+    </section>
+
+    <p id="status" class="status"></p>
+  </main>
+
+  <script src="/rain.js"></script>
+  <script src="/account.js"></script>
+</body>
+</html>

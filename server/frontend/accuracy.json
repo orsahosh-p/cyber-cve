@@ -1,0 +1,62 @@
+{
+  "count": 1000,
+  "score": 82,
+  "perfect": 521,
+  "failed": 1,
+  "avg_seconds": 8.96,
+  "model": "qwen3:1.7b",
+  "finished": "2026-12-14T05:03:04+0100",
+  "years": "2024–2025",
+  "fields": [
+    {
+      "field": "scope",
+      "label": "Scope",
+      "value": 95
+    },
+    {
+      "field": "attack_complexity",
+      "label": "Attack complexity",
+      "value": 95
+    },
+    {
+      "field": "attack_vector",
+      "label": "Attack vector",
+      "value": 90
+    },
+    {
+      "field": "products",
+      "label": "Products",
+      "value": 89
+    },
+    {
+      "field": "user_interaction",
+      "label": "User interaction",
+      "value": 89
+    },
+    {
+      "field": "availability_impact",
+      "label": "Availability",
+      "value": 80
+    },
+    {
+      "field": "confidentiality_impact",
+      "label": "Confidentiality",
+      "value": 76
+    },
+    {
+      "field": "integrity_impact",
+      "label": "Integrity",
+      "value": 75
+    },
+    {
+      "field": "privileges_required",
+      "label": "Privileges",
+      "value": 67
+    },
+    {
+      "field": "cwe",
+      "label": "CWE",
+      "value": 61
+    }
+  ]
+}

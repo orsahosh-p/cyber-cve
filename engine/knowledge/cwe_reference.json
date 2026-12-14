@@ -1,0 +1,802 @@
+[
+ {
+  "id": "CWE-79",
+  "count": 11254,
+  "name": "Improper Neutralization of Input During Web Page Generation",
+  "alias": "Cross-site Scripting",
+  "typical": {
+   "attack_vector": "NETWORK",
+   "attack_complexity": "LOW",
+   "privileges_required": "NONE",
+   "user_interaction": "REQUIRED",
+   "scope": "CHANGED",
+   "confidentiality_impact": "LOW",
+   "integrity_impact": "LOW",
+   "availability_impact": "NONE"
+  }
+ },
+ {
+  "id": "CWE-787",
+  "count": 5638,
+  "name": "Out-of-bounds Write",
+  "alias": "Memory Corruption",
+  "typical": {
+   "attack_vector": "LOCAL",
+   "attack_complexity": "LOW",
+   "privileges_required": "NONE",
+   "user_interaction": "REQUIRED",
+   "scope": "UNCHANGED",
+   "confidentiality_impact": "HIGH",
+   "integrity_impact": "HIGH",
+   "availability_impact": "HIGH"
+  }
+ },
+ {
+  "id": "CWE-89",
+  "count": 3733,
+  "name": "Improper Neutralization of Special Elements used in an SQL Command",
+  "alias": "SQL Injection",
+  "typical": {
+   "attack_vector": "NETWORK",
+   "attack_complexity": "LOW",
+   "privileges_required": "NONE",
+   "user_interaction": "NONE",
+   "scope": "UNCHANGED",
+   "confidentiality_impact": "HIGH",
+   "integrity_impact": "HIGH",
+   "availability_impact": "HIGH"
+  }
+ },
+ {
+  "id": "CWE-20",
+  "count": 3361,
+  "name": "Improper Input Validation",
+  "alias": "",
+  "typical": {
+   "attack_vector": "NETWORK",
+   "attack_complexity": "LOW",
+   "privileges_required": "NONE",
+   "user_interaction": "NONE",
+   "scope": "UNCHANGED",
+   "confidentiality_impact": "NONE",
+   "integrity_impact": "NONE",
+   "availability_impact": "HIGH"
+  }
+ },
+ {
+  "id": "CWE-125",
+  "count": 2817,
+  "name": "Out-of-bounds Read",
+  "alias": "OOB read",
+  "typical": {
+   "attack_vector": "LOCAL",
+   "attack_complexity": "LOW",
+   "privileges_required": "NONE",
+   "user_interaction": "REQUIRED",
+   "scope": "UNCHANGED",
+   "confidentiality_impact": "HIGH",
+   "integrity_impact": "HIGH",
+   "availability_impact": "HIGH"
+  }
+ },
+ {
+  "id": "CWE-22",
+  "count": 2458,
+  "name": "Improper Limitation of a Pathname to a Restricted Directory",
+  "alias": "Path traversal",
+  "typical": {
+   "attack_vector": "NETWORK",
+   "attack_complexity": "LOW",
+   "privileges_required": "NONE",
+   "user_interaction": "NONE",
+   "scope": "UNCHANGED",
+   "confidentiality_impact": "HIGH",
+   "integrity_impact": "NONE",
+   "availability_impact": "NONE"
+  }
+ },
+ {
+  "id": "CWE-352",
+  "count": 2381,
+  "name": "Cross-Site Request Forgery",
+  "alias": "Session Riding",
+  "typical": {
+   "attack_vector": "NETWORK",
+   "attack_complexity": "LOW",
+   "privileges_required": "NONE",
+   "user_interaction": "REQUIRED",
+   "scope": "UNCHANGED",
+   "confidentiality_impact": "HIGH",
+   "integrity_impact": "HIGH",
+   "availability_impact": "HIGH"
+  }
+ },
+ {
+  "id": "CWE-200",
+  "count": 2240,
+  "name": "Exposure of Sensitive Information to an Unauthorized Actor",
+  "alias": "Information Disclosure",
+  "typical": {
+   "attack_vector": "NETWORK",
+   "attack_complexity": "LOW",
+   "privileges_required": "NONE",
+   "user_interaction": "NONE",
+   "scope": "UNCHANGED",
+   "confidentiality_impact": "HIGH",
+   "integrity_impact": "NONE",
+   "availability_impact": "NONE"
+  }
+ },
+ {
+  "id": "CWE-416",
+  "count": 1981,
+  "name": "Use After Free",
+  "alias": "Dangling pointer",
+  "typical": {
+   "attack_vector": "NETWORK",
+   "attack_complexity": "LOW",
+   "privileges_required": "NONE",
+   "user_interaction": "REQUIRED",
+   "scope": "UNCHANGED",
+   "confidentiality_impact": "HIGH",
+   "integrity_impact": "HIGH",
+   "availability_impact": "HIGH"
+  }
+ },
+ {
+  "id": "CWE-78",
+  "count": 1954,
+  "name": "Improper Neutralization of Special Elements used in an OS Command",
+  "alias": "Shell injection",
+  "typical": {
+   "attack_vector": "NETWORK",
+   "attack_complexity": "LOW",
+   "privileges_required": "NONE",
+   "user_interaction": "NONE",
+   "scope": "UNCHANGED",
+   "confidentiality_impact": "HIGH",
+   "integrity_impact": "HIGH",
+   "availability_impact": "HIGH"
+  }
+ },
+ {
+  "id": "CWE-119",
+  "count": 1507,
+  "name": "Improper Restriction of Operations within the Bounds of a Memory Buffer",
+  "alias": "Buffer Overflow",
+  "typical": {
+   "attack_vector": "NETWORK",
+   "attack_complexity": "LOW",
+   "privileges_required": "NONE",
+   "user_interaction": "NONE",
+   "scope": "UNCHANGED",
+   "confidentiality_impact": "HIGH",
+   "integrity_impact": "HIGH",
+   "availability_impact": "HIGH"
+  }
+ },
+ {
+  "id": "CWE-287",
+  "count": 1357,
+  "name": "Improper Authentication",
+  "alias": "authentification",
+  "typical": {
+   "attack_vector": "NETWORK",
+   "attack_complexity": "LOW",
+   "privileges_required": "NONE",
+   "user_interaction": "NONE",
+   "scope": "UNCHANGED",
+   "confidentiality_impact": "HIGH",
+   "integrity_impact": "HIGH",
+   "availability_impact": "HIGH"
+  }
+ },
+ {
+  "id": "CWE-434",
+  "count": 1291,
+  "name": "Unrestricted Upload of File with Dangerous Type",
+  "alias": "Unrestricted File Upload",
+  "typical": {
+   "attack_vector": "NETWORK",
+   "attack_complexity": "LOW",
+   "privileges_required": "NONE",
+   "user_interaction": "NONE",
+   "scope": "UNCHANGED",
+   "confidentiality_impact": "HIGH",
+   "integrity_impact": "HIGH",
+   "availability_impact": "HIGH"
+  }
+ },
+ {
+  "id": "CWE-476",
+  "count": 1289,
+  "name": "NULL Pointer Dereference",
+  "alias": "NPD",
+  "typical": {
+   "attack_vector": "NETWORK",
+   "attack_complexity": "LOW",
+   "privileges_required": "NONE",
+   "user_interaction": "NONE",
+   "scope": "UNCHANGED",
+   "confidentiality_impact": "NONE",
+   "integrity_impact": "NONE",
+   "availability_impact": "HIGH"
+  }
+ },
+ {
+  "id": "CWE-862",
+  "count": 1162,
+  "name": "Missing Authorization",
+  "alias": "AuthZ",
+  "typical": {
+   "attack_vector": "LOCAL",
+   "attack_complexity": "LOW",
+   "privileges_required": "LOW",
+   "user_interaction": "NONE",
+   "scope": "UNCHANGED",
+   "confidentiality_impact": "HIGH",
+   "integrity_impact": "HIGH",
+   "availability_impact": "HIGH"
+  }
+ },
+ {
+  "id": "CWE-120",
+  "count": 1029,
+  "name": "Buffer Copy without Checking Size of Input",
+  "alias": "Classic Buffer Overflow",
+  "typical": {
+   "attack_vector": "NETWORK",
+   "attack_complexity": "LOW",
+   "privileges_required": "NONE",
+   "user_interaction": "NONE",
+   "scope": "UNCHANGED",
+   "confidentiality_impact": "HIGH",
+   "integrity_impact": "HIGH",
+   "availability_impact": "HIGH"
+  }
+ },
+ {
+  "id": "CWE-269",
+  "count": 893,
+  "name": "Improper Privilege Management",
+  "alias": "",
+  "typical": {
+   "attack_vector": "LOCAL",
+   "attack_complexity": "LOW",
+   "privileges_required": "LOW",
+   "user_interaction": "NONE",
+   "scope": "UNCHANGED",
+   "confidentiality_impact": "HIGH",
+   "integrity_impact": "HIGH",
+   "availability_impact": "HIGH"
+  }
+ },
+ {
+  "id": "CWE-190",
+  "count": 886,
+  "name": "Integer Overflow or Wraparound",
+  "alias": "Overflow",
+  "typical": {
+   "attack_vector": "NETWORK",
+   "attack_complexity": "LOW",
+   "privileges_required": "NONE",
+   "user_interaction": "NONE",
+   "scope": "UNCHANGED",
+   "confidentiality_impact": "HIGH",
+   "integrity_impact": "HIGH",
+   "availability_impact": "HIGH"
+  }
+ },
+ {
+  "id": "CWE-863",
+  "count": 880,
+  "name": "Incorrect Authorization",
+  "alias": "AuthZ",
+  "typical": {
+   "attack_vector": "NETWORK",
+   "attack_complexity": "LOW",
+   "privileges_required": "LOW",
+   "user_interaction": "NONE",
+   "scope": "UNCHANGED",
+   "confidentiality_impact": "HIGH",
+   "integrity_impact": "HIGH",
+   "availability_impact": "HIGH"
+  }
+ },
+ {
+  "id": "CWE-400",
+  "count": 859,
+  "name": "Uncontrolled Resource Consumption",
+  "alias": "Resource Exhaustion",
+  "typical": {
+   "attack_vector": "NETWORK",
+   "attack_complexity": "LOW",
+   "privileges_required": "NONE",
+   "user_interaction": "NONE",
+   "scope": "UNCHANGED",
+   "confidentiality_impact": "NONE",
+   "integrity_impact": "NONE",
+   "availability_impact": "HIGH"
+  }
+ },
+ {
+  "id": "CWE-732",
+  "count": 809,
+  "name": "Incorrect Permission Assignment for Critical Resource",
+  "alias": "",
+  "typical": {
+   "attack_vector": "LOCAL",
+   "attack_complexity": "LOW",
+   "privileges_required": "LOW",
+   "user_interaction": "NONE",
+   "scope": "UNCHANGED",
+   "confidentiality_impact": "HIGH",
+   "integrity_impact": "HIGH",
+   "availability_impact": "HIGH"
+  }
+ },
+ {
+  "id": "CWE-284",
+  "count": 758,
+  "name": "Improper Access Control",
+  "alias": "Authorization",
+  "typical": {
+   "attack_vector": "NETWORK",
+   "attack_complexity": "LOW",
+   "privileges_required": "NONE",
+   "user_interaction": "NONE",
+   "scope": "UNCHANGED",
+   "confidentiality_impact": "HIGH",
+   "integrity_impact": "HIGH",
+   "availability_impact": "HIGH"
+  }
+ },
+ {
+  "id": "CWE-502",
+  "count": 740,
+  "name": "Deserialization of Untrusted Data",
+  "alias": "Marshaling/Marshalling, Unmarshaling/Unmarshalling",
+  "typical": {
+   "attack_vector": "NETWORK",
+   "attack_complexity": "LOW",
+   "privileges_required": "NONE",
+   "user_interaction": "NONE",
+   "scope": "UNCHANGED",
+   "confidentiality_impact": "HIGH",
+   "integrity_impact": "HIGH",
+   "availability_impact": "HIGH"
+  }
+ },
+ {
+  "id": "CWE-94",
+  "count": 716,
+  "name": "Improper Control of Generation of Code",
+  "alias": "Code Injection",
+  "typical": {
+   "attack_vector": "NETWORK",
+   "attack_complexity": "LOW",
+   "privileges_required": "NONE",
+   "user_interaction": "NONE",
+   "scope": "UNCHANGED",
+   "confidentiality_impact": "HIGH",
+   "integrity_impact": "HIGH",
+   "availability_impact": "HIGH"
+  }
+ },
+ {
+  "id": "CWE-306",
+  "count": 716,
+  "name": "Missing Authentication for Critical Functionality",
+  "alias": "",
+  "typical": {
+   "attack_vector": "NETWORK",
+   "attack_complexity": "LOW",
+   "privileges_required": "NONE",
+   "user_interaction": "NONE",
+   "scope": "UNCHANGED",
+   "confidentiality_impact": "HIGH",
+   "integrity_impact": "HIGH",
+   "availability_impact": "HIGH"
+  }
+ },
+ {
+  "id": "CWE-798",
+  "count": 684,
+  "name": "Use of Hard-coded Credentials",
+  "alias": "",
+  "typical": {
+   "attack_vector": "NETWORK",
+   "attack_complexity": "LOW",
+   "privileges_required": "NONE",
+   "user_interaction": "NONE",
+   "scope": "UNCHANGED",
+   "confidentiality_impact": "HIGH",
+   "integrity_impact": "HIGH",
+   "availability_impact": "HIGH"
+  }
+ },
+ {
+  "id": "CWE-522",
+  "count": 658,
+  "name": "Insufficiently Protected Credentials",
+  "alias": "",
+  "typical": {
+   "attack_vector": "NETWORK",
+   "attack_complexity": "LOW",
+   "privileges_required": "NONE",
+   "user_interaction": "NONE",
+   "scope": "UNCHANGED",
+   "confidentiality_impact": "HIGH",
+   "integrity_impact": "HIGH",
+   "availability_impact": "HIGH"
+  }
+ },
+ {
+  "id": "CWE-918",
+  "count": 643,
+  "name": "Server-Side Request Forgery",
+  "alias": "XSPA",
+  "typical": {
+   "attack_vector": "NETWORK",
+   "attack_complexity": "LOW",
+   "privileges_required": "NONE",
+   "user_interaction": "NONE",
+   "scope": "UNCHANGED",
+   "confidentiality_impact": "HIGH",
+   "integrity_impact": "HIGH",
+   "availability_impact": "HIGH"
+  }
+ },
+ {
+  "id": "CWE-77",
+  "count": 604,
+  "name": "Improper Neutralization of Special Elements used in a Command",
+  "alias": "Command injection",
+  "typical": {
+   "attack_vector": "NETWORK",
+   "attack_complexity": "LOW",
+   "privileges_required": "NONE",
+   "user_interaction": "NONE",
+   "scope": "UNCHANGED",
+   "confidentiality_impact": "HIGH",
+   "integrity_impact": "HIGH",
+   "availability_impact": "HIGH"
+  }
+ },
+ {
+  "id": "CWE-611",
+  "count": 600,
+  "name": "Improper Restriction of XML External Entity Reference",
+  "alias": "XXE",
+  "typical": {
+   "attack_vector": "NETWORK",
+   "attack_complexity": "LOW",
+   "privileges_required": "NONE",
+   "user_interaction": "NONE",
+   "scope": "UNCHANGED",
+   "confidentiality_impact": "HIGH",
+   "integrity_impact": "HIGH",
+   "availability_impact": "HIGH"
+  }
+ },
+ {
+  "id": "CWE-276",
+  "count": 592,
+  "name": "Incorrect Default Permissions",
+  "alias": "",
+  "typical": {
+   "attack_vector": "LOCAL",
+   "attack_complexity": "LOW",
+   "privileges_required": "LOW",
+   "user_interaction": "NONE",
+   "scope": "UNCHANGED",
+   "confidentiality_impact": "HIGH",
+   "integrity_impact": "HIGH",
+   "availability_impact": "HIGH"
+  }
+ },
+ {
+  "id": "CWE-74",
+  "count": 552,
+  "name": "Improper Neutralization of Special Elements in Output Used by a Downstream Component",
+  "alias": "Injection",
+  "typical": {
+   "attack_vector": "NETWORK",
+   "attack_complexity": "LOW",
+   "privileges_required": "NONE",
+   "user_interaction": "NONE",
+   "scope": "UNCHANGED",
+   "confidentiality_impact": "HIGH",
+   "integrity_impact": "HIGH",
+   "availability_impact": "HIGH"
+  }
+ },
+ {
+  "id": "CWE-362",
+  "count": 550,
+  "name": "Concurrent Execution using Shared Resource with Improper Synchronization",
+  "alias": "Race Condition",
+  "typical": {
+   "attack_vector": "LOCAL",
+   "attack_complexity": "HIGH",
+   "privileges_required": "LOW",
+   "user_interaction": "NONE",
+   "scope": "UNCHANGED",
+   "confidentiality_impact": "HIGH",
+   "integrity_impact": "HIGH",
+   "availability_impact": "HIGH"
+  }
+ },
+ {
+  "id": "CWE-295",
+  "count": 544,
+  "name": "Improper Certificate Validation",
+  "alias": "",
+  "typical": {
+   "attack_vector": "NETWORK",
+   "attack_complexity": "HIGH",
+   "privileges_required": "NONE",
+   "user_interaction": "NONE",
+   "scope": "UNCHANGED",
+   "confidentiality_impact": "HIGH",
+   "integrity_impact": "NONE",
+   "availability_impact": "NONE"
+  }
+ },
+ {
+  "id": "CWE-601",
+  "count": 529,
+  "name": "URL Redirection to Untrusted Site",
+  "alias": "Open Redirect",
+  "typical": {
+   "attack_vector": "NETWORK",
+   "attack_complexity": "LOW",
+   "privileges_required": "NONE",
+   "user_interaction": "REQUIRED",
+   "scope": "CHANGED",
+   "confidentiality_impact": "LOW",
+   "integrity_impact": "LOW",
+   "availability_impact": "NONE"
+  }
+ },
+ {
+  "id": "CWE-532",
+  "count": 433,
+  "name": "Insertion of Sensitive Information into Log File",
+  "alias": "",
+  "typical": {
+   "attack_vector": "LOCAL",
+   "attack_complexity": "LOW",
+   "privileges_required": "LOW",
+   "user_interaction": "NONE",
+   "scope": "UNCHANGED",
+   "confidentiality_impact": "HIGH",
+   "integrity_impact": "NONE",
+   "availability_impact": "NONE"
+  }
+ },
+ {
+  "id": "CWE-770",
+  "count": 411,
+  "name": "Allocation of Resources Without Limits or Throttling",
+  "alias": "",
+  "typical": {
+   "attack_vector": "NETWORK",
+   "attack_complexity": "LOW",
+   "privileges_required": "NONE",
+   "user_interaction": "NONE",
+   "scope": "UNCHANGED",
+   "confidentiality_impact": "NONE",
+   "integrity_impact": "NONE",
+   "availability_impact": "HIGH"
+  }
+ },
+ {
+  "id": "CWE-427",
+  "count": 405,
+  "name": "Uncontrolled Search Path Element",
+  "alias": "DLL preloading",
+  "typical": {
+   "attack_vector": "LOCAL",
+   "attack_complexity": "LOW",
+   "privileges_required": "NONE",
+   "user_interaction": "REQUIRED",
+   "scope": "UNCHANGED",
+   "confidentiality_impact": "HIGH",
+   "integrity_impact": "HIGH",
+   "availability_impact": "HIGH"
+  }
+ },
+ {
+  "id": "CWE-59",
+  "count": 387,
+  "name": "Improper Link Resolution Before File Access",
+  "alias": "insecure temporary file",
+  "typical": {
+   "attack_vector": "LOCAL",
+   "attack_complexity": "LOW",
+   "privileges_required": "LOW",
+   "user_interaction": "NONE",
+   "scope": "UNCHANGED",
+   "confidentiality_impact": "HIGH",
+   "integrity_impact": "HIGH",
+   "availability_impact": "HIGH"
+  }
+ },
+ {
+  "id": "CWE-122",
+  "count": 379,
+  "name": "Heap-based Buffer Overflow",
+  "alias": "Heap Overflow",
+  "typical": {
+   "attack_vector": "LOCAL",
+   "attack_complexity": "LOW",
+   "privileges_required": "NONE",
+   "user_interaction": "REQUIRED",
+   "scope": "UNCHANGED",
+   "confidentiality_impact": "HIGH",
+   "integrity_impact": "HIGH",
+   "availability_impact": "HIGH"
+  }
+ },
+ {
+  "id": "CWE-319",
+  "count": 358,
+  "name": "Cleartext Transmission of Sensitive Information",
+  "alias": "",
+  "typical": {
+   "attack_vector": "NETWORK",
+   "attack_complexity": "LOW",
+   "privileges_required": "NONE",
+   "user_interaction": "NONE",
+   "scope": "UNCHANGED",
+   "confidentiality_impact": "HIGH",
+   "integrity_impact": "NONE",
+   "availability_impact": "NONE"
+  }
+ },
+ {
+  "id": "CWE-121",
+  "count": 355,
+  "name": "Stack-based Buffer Overflow",
+  "alias": "Stack Overflow",
+  "typical": {
+   "attack_vector": "NETWORK",
+   "attack_complexity": "LOW",
+   "privileges_required": "NONE",
+   "user_interaction": "NONE",
+   "scope": "UNCHANGED",
+   "confidentiality_impact": "HIGH",
+   "integrity_impact": "HIGH",
+   "availability_impact": "HIGH"
+  }
+ },
+ {
+  "id": "CWE-401",
+  "count": 347,
+  "name": "Missing Release of Memory after Effective Lifetime",
+  "alias": "Memory Leak",
+  "typical": {
+   "attack_vector": "NETWORK",
+   "attack_complexity": "LOW",
+   "privileges_required": "NONE",
+   "user_interaction": "NONE",
+   "scope": "UNCHANGED",
+   "confidentiality_impact": "NONE",
+   "integrity_impact": "NONE",
+   "availability_impact": "HIGH"
+  }
+ },
+ {
+  "id": "CWE-668",
+  "count": 335,
+  "name": "Exposure of Resource to Wrong Sphere",
+  "alias": "",
+  "typical": {
+   "attack_vector": "NETWORK",
+   "attack_complexity": "LOW",
+   "privileges_required": "NONE",
+   "user_interaction": "NONE",
+   "scope": "UNCHANGED",
+   "confidentiality_impact": "HIGH",
+   "integrity_impact": "NONE",
+   "availability_impact": "NONE"
+  }
+ },
+ {
+  "id": "CWE-312",
+  "count": 319,
+  "name": "Cleartext Storage of Sensitive Information",
+  "alias": "",
+  "typical": {
+   "attack_vector": "NETWORK",
+   "attack_complexity": "LOW",
+   "privileges_required": "NONE",
+   "user_interaction": "NONE",
+   "scope": "UNCHANGED",
+   "confidentiality_impact": "HIGH",
+   "integrity_impact": "NONE",
+   "availability_impact": "NONE"
+  }
+ },
+ {
+  "id": "CWE-835",
+  "count": 318,
+  "name": "Loop with Unreachable Exit Condition",
+  "alias": "Infinite Loop",
+  "typical": {
+   "attack_vector": "NETWORK",
+   "attack_complexity": "LOW",
+   "privileges_required": "NONE",
+   "user_interaction": "NONE",
+   "scope": "UNCHANGED",
+   "confidentiality_impact": "NONE",
+   "integrity_impact": "NONE",
+   "availability_impact": "HIGH"
+  }
+ },
+ {
+  "id": "CWE-285",
+  "count": 291,
+  "name": "Improper Authorization",
+  "alias": "AuthZ",
+  "typical": {
+   "attack_vector": "NETWORK",
+   "attack_complexity": "LOW",
+   "privileges_required": "LOW",
+   "user_interaction": "NONE",
+   "scope": "UNCHANGED",
+   "confidentiality_impact": "HIGH",
+   "integrity_impact": "HIGH",
+   "availability_impact": "HIGH"
+  }
+ },
+ {
+  "id": "CWE-203",
+  "count": 290,
+  "name": "Observable Discrepancy",
+  "alias": "Side Channel Attack",
+  "typical": {
+   "attack_vector": "NETWORK",
+   "attack_complexity": "LOW",
+   "privileges_required": "NONE",
+   "user_interaction": "NONE",
+   "scope": "UNCHANGED",
+   "confidentiality_impact": "LOW",
+   "integrity_impact": "NONE",
+   "availability_impact": "NONE"
+  }
+ },
+ {
+  "id": "CWE-639",
+  "count": 288,
+  "name": "Authorization Bypass Through User-Controlled Key",
+  "alias": "Insecure Direct Object Reference / IDOR",
+  "typical": {
+   "attack_vector": "NETWORK",
+   "attack_complexity": "LOW",
+   "privileges_required": "LOW",
+   "user_interaction": "NONE",
+   "scope": "UNCHANGED",
+   "confidentiality_impact": "LOW",
+   "integrity_impact": "NONE",
+   "availability_impact": "NONE"
+  }
+ },
+ {
+  "id": "CWE-311",
+  "count": 270,
+  "name": "Missing Encryption of Sensitive Data",
+  "alias": "",
+  "typical": {
+   "attack_vector": "NETWORK",
+   "attack_complexity": "HIGH",
+   "privileges_required": "NONE",
+   "user_interaction": "NONE",
+   "scope": "UNCHANGED",
+   "confidentiality_impact": "HIGH",
+   "integrity_impact": "HIGH",
+   "availability_impact": "HIGH"
+  }
+ }
+]

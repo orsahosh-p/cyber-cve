@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin · model tester</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/common.js"></script>
+</head>
+<body class="pending">
+  <canvas id="rain" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="slash">&gt;_</span>&nbsp;cyber<span class="slash">/</span>cve<span class="cursor" aria-hidden="true"></span>
+    </div>
+    <nav class="nav"></nav>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <section class="panel">
+        <div class="panel-head panel-title">
+          <h2>Prompt</h2>
+          <span id="version-badge" class="tag"></span>
+        </div>
+
+        <textarea id="prompt" class="editor" rows="22" spellcheck="false"></textarea>
+
+        <div class="editor-row">
+          <input id="name" type="text" placeholder="name" aria-label="Version name">
+          <button id="reset-prompt" class="ghost small" type="button">Reset</button>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="limit">CVEs <span id="limit-value" class="muted"></span></label>
+          <input id="limit" type="range" min="1" value="1">
+        </div>
+
+        <div class="actions">
+          <button id="run" class="primary" type="button">Run test</button>
+          <button id="stop" class="ghost" type="button" hidden>Stop</button>
+        </div>
+
+        <div id="progress" class="progress" hidden>
+          <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
+          <div id="progress-text" class="progress-text"></div>
+        </div>
+
+        <p id="status" class="status"></p>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Versions</h2>
+          <span id="model-name" class="tag default"></span>
+        </div>
+
+        <div id="versions" class="history"></div>
+
+        <div class="history-actions">
+          <button id="export" class="ghost small" type="button">Export</button>
+          <label class="button ghost small">Import<input id="import" type="file" accept="application/json" hidden></label>
+          <button id="clear" class="ghost small danger" type="button">Clear all</button>
+        </div>
+      </section>
+    </aside>
+
+    <section class="content">
+      <div class="tabs" role="tablist">
+        <button class="tab" data-tab="overview" data-key="1" role="tab">Overview</button>
+        <button class="tab" data-tab="diff" data-key="2" role="tab">Diff</button>
+        <button class="tab" data-tab="fields" data-key="3" role="tab">Fields</button>
+        <button class="tab" data-tab="cves" data-key="4" role="tab">CVEs</button>
+        <button class="tab" data-tab="details" data-key="5" role="tab">Runs</button>
+        <button class="tab" data-tab="service" data-key="6" role="tab">Service</button>
+        <button class="tab" data-tab="review" data-key="7" role="tab">Review</button>
+        <button class="tab" data-tab="analytics" data-key="8" role="tab">Analytics</button>
+      </div>
+
+      <div id="view"></div>
+    </section>
+  </main>
+
+  <script src="/rain.js"></script>
+  <script src="/admin.js"></script>
+  <script src="/admin-analytics.js"></script>
+</body>
+</html>

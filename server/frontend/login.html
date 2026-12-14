@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/common.js"></script>
+</head>
+<body>
+  <canvas id="rain" aria-hidden="true"></canvas>
+
+  <div class="corner" id="corner"></div>
+  <main class="login">
+    <a class="brand" href="/welcome.html">
+      <span class="slash">&gt;_</span>&nbsp;cyber<span class="slash">/</span>cve<span class="cursor" aria-hidden="true"></span>
+    </a>
+
+    <form id="form" class="panel login-card" autocomplete="on">
+      <div class="tabs" role="tablist">
+        <button class="tab active" type="button" data-mode="login">Sign in</button>
+        <button class="tab" type="button" data-mode="register">Sign up</button>
+      </div>
+      <p id="intro" class="muted login-intro" hidden></p>
+      <input id="username" type="text" placeholder="username or e-mail" autocomplete="username" required>
+      <input id="email" type="email" placeholder="e-mail" autocomplete="email" hidden>
+      <input id="password" type="password" placeholder="password" autocomplete="current-password" required>
+      <p id="password-hint" class="muted field-hint" hidden>At least 10 characters, not a common password and not your username.</p>
+      <input id="code" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="6-digit code" maxlength="6" hidden>
+      <button id="submit" class="primary" type="submit">Sign in</button>
+      <button id="forgot" class="link-button" type="button">Forgot password?</button>
+      <p id="status" class="status" role="status"></p>
+    </form>
+  </main>
+
+  <script src="/rain.js"></script>
+  <script src="/login.js"></script>
+</body>
+</html>

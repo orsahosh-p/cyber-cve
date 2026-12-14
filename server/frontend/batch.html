@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Batch</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/common.js"></script>
+</head>
+<body class="pending">
+  <canvas id="rain" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="slash">&gt;_</span>&nbsp;cyber<span class="slash">/</span>cve<span class="cursor" aria-hidden="true"></span>
+    </div>
+    <nav class="nav"></nav>
+  </header>
+
+  <main class="page wide">
+    <section class="card" id="new-batch">
+      <div class="card-head">
+        <h2>New batch</h2>
+        <label class="button ghost small">File<input id="file" type="file" accept=".txt,.csv,.json,.jsonl" hidden></label>
+      </div>
+      <textarea id="input" rows="8" spellcheck="false" placeholder="One description per paragraph"></textarea>
+      <div class="editor-actions batch-actions">
+        <button id="start" class="primary small" type="button" disabled>Start</button>
+        <span id="count" class="muted mono"></span>
+        <span id="status" class="status"></span>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2>Jobs</h2></div>
+      <div id="jobs" class="jobs"></div>
+    </section>
+
+    <section id="detail" class="card" hidden></section>
+  </main>
+
+  <script src="/rain.js"></script>
+  <script src="/batch.js"></script>
+</body>
+</html>

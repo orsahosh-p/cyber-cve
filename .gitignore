@@ -1,0 +1,27 @@
+.venv/
+env/
+venv/
+.idea/
+.env
+
+__pycache__/
+*.py[cod]
+.DS_Store
+.claude/
+data/
+.pytest_cache/
+.coverage
+
+# desktop app build output
+desktop/models/
+desktop/build/
+desktop/dist/
+
+# local files that must never be published
+*.log
+*.dmg
+*.gguf
+*.pem
+*.key
+.env.*
+!.env.example

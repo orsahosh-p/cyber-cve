@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-eval'; style-src 'self'; img-src 'self' data:; connect-src 'none'">
+  <title>cyber/cve</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <aside class="side">
+    <div class="brand"><span class="prompt">&gt;_</span> cyber/cve</div>
+    <div class="side-head">
+      <span>Recent</span>
+      <button id="clear" class="link" type="button">Clear</button>
+    </div>
+    <ul id="recent" class="recent"></ul>
+    <div id="status" class="status"><span class="dot"></span><span id="status-text">Loading the model…</span></div>
+  </aside>
+
+  <main class="main">
+    <label class="label" for="input">Paste a CVE description or a CVE ID</label>
+    <textarea id="input" spellcheck="false"
+      placeholder="SQL injection in the login form of Acme Portal before 4.2.1 allows remote attackers to execute arbitrary SQL commands via the username parameter."></textarea>
+    <div class="actions">
+      <span id="count" class="muted mono"></span>
+      <button id="paste" class="btn" type="button">Paste &amp; extract <kbd>⌘⇧V</kbd></button>
+      <button id="run" class="btn primary" type="button">Extract <kbd>⌘↵</kbd></button>
+    </div>
+
+    <div id="message" class="message" hidden></div>
+
+    <section id="progress" class="progress" hidden>
+      <div class="bar"><span></span></div>
+      <p class="muted mono" id="progress-text">Extracting on this Mac…</p>
+    </section>
+
+    <section id="card" class="card" hidden></section>
+
+    <section id="empty" class="empty">
+      <p>Copy a description anywhere and press <b>Paste &amp; extract</b>,<br>
+        or select text in any app → right-click → <b>Extract with cyber/cve</b> (⌘⇧E).</p>
+      <p class="muted">Runs on this Mac only. Nothing is sent anywhere.</p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

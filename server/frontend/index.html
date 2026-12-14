@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CVE extractor</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/common.js"></script>
+</head>
+<body class="pending">
+  <canvas id="rain" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="slash">&gt;_</span>&nbsp;cyber<span class="slash">/</span>cve<span class="cursor" aria-hidden="true"></span>
+    </div>
+    <nav class="nav"></nav>
+  </header>
+
+  <main class="chat">
+    <aside class="chat-side">
+      <button id="new-chat" class="ghost new-chat" type="button" title="New chat">+</button>
+      <div id="chats" class="chat-list"></div>
+    </aside>
+
+    <section class="chat-main">
+      <div id="thread" class="thread"></div>
+      <form id="composer" class="composer">
+        <textarea id="description" rows="1" placeholder="CVE description or CVE ID" aria-label="CVE description or CVE ID" maxlength="5000"></textarea>
+        <button id="send" class="send" type="submit" title="Extract">↑</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="/rain.js"></script>
+  <script src="/chat.js"></script>
+</body>
+</html>

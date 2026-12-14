@@ -1,0 +1,5 @@
+# the Mac app, on top of server/requirements.txt
+llama-cpp-python==0.3.16   # build with CMAKE_ARGS="-DGGML_METAL=on"
+pywebview==6.2.1
+pyinstaller==6.22.3
+pillow==13.0.0             # app icon only

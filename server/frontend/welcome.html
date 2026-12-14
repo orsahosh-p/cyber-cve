@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>cyber/cve</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/common.js"></script>
+</head>
+<body class="landing-body">
+  <canvas id="rain" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="slash">&gt;_</span>&nbsp;cyber<span class="slash">/</span>cve<span class="cursor" aria-hidden="true"></span>
+    </div>
+    <nav class="nav"></nav>
+  </header>
+
+  <main class="landing">
+    <section class="l-hero">
+      <div class="l-hero-text">
+        <div class="eyebrow">local · qwen3:1.7b · 68,791 cves</div>
+        <h1 class="display">
+          <span>Describe.</span>
+          <span>Extract.</span>
+          <span class="outline">Score.</span>
+        </h1>
+        <p class="lede">CVE text in. CWE, products and CVSS out.</p>
+        <div class="l-actions" id="actions">
+          <a class="button primary" href="/login.html?mode=register">Get started</a>
+          <a class="button ghost" href="/login.html">Sign in</a>
+        </div>
+      </div>
+
+      <div class="demo" aria-label="Live example">
+        <div class="demo-bar"><i></i><i></i><i></i><span>extract</span></div>
+        <div class="demo-input"><span id="demo-text"></span><span class="caret"></span></div>
+        <div class="demo-output" id="demo-output">
+          <div class="demo-score"><strong id="demo-score">—</strong><span id="demo-sev"></span></div>
+          <div class="demo-vector" id="demo-vector"></div>
+          <div class="demo-tags" id="demo-tags"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" id="marquee"></div>
+    </div>
+
+    <section class="l-section">
+      <div class="l-label"><span>00</span>in 30 seconds</div>
+      <div class="video-frame">
+        <video src="/media/cve-lab-intro.mp4" poster="/media/cve-lab-poster.jpg"
+               controls playsinline preload="none"
+               aria-label="cyber/cve in 30 seconds: from a CVE description to CWE, products and CVSS"></video>
+      </div>
+    </section>
+
+    <section class="l-section pipeline" id="how">
+      <div class="l-label"><span>01</span>pipeline</div>
+      <div class="p-head">
+        <h2 class="l-title">From a description to a scored CVSS vector.</h2>
+        <p class="l-lead">Six steps, all on your server. The model never works alone: every answer is grounded
+          in similar NVD records and checked against them.</p>
+      </div>
+
+      <ol class="stages">
+        <li class="stage" style="--i: 0">
+          <div class="stage-top"><span class="stage-no">01</span><span class="stage-tag">Input</span></div>
+          <h3>Description</h3>
+          <p>Free text from an advisory, a ticket or a scanner. Validated and limited to 5,000 characters.</p>
+          <code>text · ≤ 5 000 chars</code>
+        </li>
+        <li class="stage" style="--i: 1">
+          <div class="stage-top"><span class="stage-no">02</span><span class="stage-tag">Retrieval</span></div>
+          <h3>Similar CVEs</h3>
+          <p>Embedded with nomic-embed-text and matched against 68,791 NVD records. Text that matches nothing is rejected.</p>
+          <code>top 20 · similarity ≥ 0.68</code>
+        </li>
+        <li class="stage" style="--i: 2">
+          <div class="stage-top"><span class="stage-no">03</span><span class="stage-tag">Context</span></div>
+          <h3>Grounded prompt</h3>
+          <p>Analyst instructions, a CWE reference, five solved neighbours as examples and the likely CWEs.</p>
+          <code>5 examples · 5 CWE candidates</code>
+        </li>
+        <li class="stage accent" style="--i: 3">
+          <div class="stage-top"><span class="stage-no">04</span><span class="stage-tag">Extraction</span></div>
+          <h3>Local model</h3>
+          <p>qwen3:1.7b in Ollama, deterministic. The answer is forced into a JSON schema; CWE only from the candidates.</p>
+          <code>temperature 0 · JSON schema</code>
+        </li>
+        <li class="stage" style="--i: 4">
+          <div class="stage-top"><span class="stage-no">05</span><span class="stage-tag">Consensus</span></div>
+          <h3>Vote &amp; normalize</h3>
+          <p>Each CVSS metric is taken from the ten nearest CVEs when seven agree. Products are mapped to NVD names.</p>
+          <code>10 voters · ≥ 7 agree</code>
+        </li>
+        <li class="stage" style="--i: 5">
+          <div class="stage-top"><span class="stage-no">06</span><span class="stage-tag">Output</span></div>
+          <h3>Scored result</h3>
+          <p>CWE, products and all eight base metrics, the CVSS 3.1 score, a confidence and the fields to check.</p>
+          <code>10 fields · CVSS 3.1 · PDF</code>
+        </li>
+      </ol>
+
+      <ul class="guarantees">
+        <li><b>Constrained output</b><span>Only valid values for every field, never free text.</span></li>
+        <li><b>Rejects off-topic text</b><span>No similar CVE, no answer.</span></li>
+        <li><b>Explains itself</b><span>Per-field agreement and review flags.</span></li>
+        <li><b>Private by design</b><span>No data leaves the server.</span></li>
+      </ul>
+    </section>
+
+    <section class="l-section l-split" id="accuracy">
+      <div class="l-label"><span>02</span>accuracy</div>
+      <div class="big-number">
+        <strong data-count="82" id="acc-score">0</strong><span>%</span>
+        <small id="acc-note">of 10 fields match NVD on 100 unseen CVEs from 2024–2025, including attack complexity and scope</small>
+        <p class="acc-stats" id="acc-stats" hidden></p>
+      </div>
+      <div class="bars" id="acc-bars">
+        <div class="bar" style="--v: 96"><span>Attack complexity</span><i></i><b>96</b></div>
+        <div class="bar" style="--v: 94"><span>Scope</span><i></i><b>94</b></div>
+        <div class="bar" style="--v: 90"><span>Products</span><i></i><b>90</b></div>
+        <div class="bar" style="--v: 90"><span>User interaction</span><i></i><b>90</b></div>
+        <div class="bar" style="--v: 86"><span>Attack vector</span><i></i><b>86</b></div>
+        <div class="bar" style="--v: 84"><span>Availability</span><i></i><b>84</b></div>
+        <div class="bar" style="--v: 82"><span>Confidentiality</span><i></i><b>82</b></div>
+        <div class="bar" style="--v: 74"><span>Integrity</span><i></i><b>74</b></div>
+        <div class="bar" style="--v: 65"><span>Privileges</span><i></i><b>65</b></div>
+        <div class="bar" style="--v: 56"><span>CWE</span><i></i><b>56</b></div>
+      </div>
+    </section>
+
+    <section class="l-section output">
+      <div class="l-label"><span>03</span>output</div>
+      <div class="p-head">
+        <h2 class="l-title"><span>Ten fields.</span> <span class="outline">Zero guesswork.</span></h2>
+        <p class="l-lead">The answer describes a vulnerability the way NVD analysts do. Each field answers one
+          question, and the eight CVSS metrics add up to the score.</p>
+      </div>
+      <div class="o-grid">
+        <div class="m-groups">
+        <div class="m-group">
+          <div class="m-group-label">What it is</div>
+          <dl class="m-list">
+          <div class="m-row" tabindex="0" data-field="cwe">
+            <dt><code>CWE</code>Weakness</dt>
+            <dd class="m-q">What kind of mistake is it?</dd>
+            <dd class="m-vals">SQL injection, XSS, buffer overflow…</dd>
+          </div>
+          <div class="m-row" tabindex="0" data-field="products">
+            <dt><code>PRD</code>Products</dt>
+            <dd class="m-q">What is affected, up to which version?</dd>
+            <dd class="m-vals">vendor / product ≤ version</dd>
+          </div>
+          </dl>
+        </div>
+        <div class="m-group">
+          <div class="m-group-label">How it is exploited</div>
+          <dl class="m-list">
+          <div class="m-row" tabindex="0" data-field="attack_vector">
+            <dt><code>AV</code>Attack vector</dt>
+            <dd class="m-q">From where can it be attacked?</dd>
+            <dd class="m-vals">Network · Adjacent · Local · Physical</dd>
+          </div>
+          <div class="m-row" tabindex="0" data-field="attack_complexity">
+            <dt><code>AC</code>Complexity</dt>
+            <dd class="m-q">Does it work every time?</dd>
+            <dd class="m-vals">Low · High</dd>
+          </div>
+          <div class="m-row" tabindex="0" data-field="privileges_required">
+            <dt><code>PR</code>Privileges</dt>
+            <dd class="m-q">Does the attacker need an account?</dd>
+            <dd class="m-vals">None · Low · High</dd>
+          </div>
+          <div class="m-row" tabindex="0" data-field="user_interaction">
+            <dt><code>UI</code>User interaction</dt>
+            <dd class="m-q">Does a victim have to click something?</dd>
+            <dd class="m-vals">None · Required</dd>
+          </div>
+          </dl>
+        </div>
+        <div class="m-group">
+          <div class="m-group-label">What the attacker gets</div>
+          <dl class="m-list">
+          <div class="m-row" tabindex="0" data-field="scope">
+            <dt><code>S</code>Scope</dt>
+            <dd class="m-q">Can it reach beyond the app itself?</dd>
+            <dd class="m-vals">Unchanged · Changed</dd>
+          </div>
+          <div class="m-row" tabindex="0" data-field="confidentiality_impact">
+            <dt><code>C</code>Confidentiality</dt>
+            <dd class="m-q">Can they read data?</dd>
+            <dd class="m-vals">None · Low · High</dd>
+          </div>
+          <div class="m-row" tabindex="0" data-field="integrity_impact">
+            <dt><code>I</code>Integrity</dt>
+            <dd class="m-q">Can they change data?</dd>
+            <dd class="m-vals">None · Low · High</dd>
+          </div>
+          <div class="m-row" tabindex="0" data-field="availability_impact">
+            <dt><code>A</code>Availability</dt>
+            <dd class="m-q">Can they take it down?</dd>
+            <dd class="m-vals">None · Low · High</dd>
+          </div>
+          </dl>
+        </div>
+        </div>
+        <div class="code-wrap">
+          <pre class="code" id="output-code"><span class="ln">{</span><span class="ln" data-field="cwe">  <span class="k">"cwe"</span>: [<span class="s">"CWE-89"</span>],</span><span class="ln" data-field="products">  <span class="k">"products"</span>: [{ <span class="k">"vendor"</span>: <span class="s">"acme"</span>, <span class="k">"product"</span>: <span class="s">"shop"</span>, <span class="k">"version_end"</span>: <span class="s">"2.3.1"</span> }],</span><span class="ln" data-field="attack_vector">  <span class="k">"attack_vector"</span>: <span class="s">"NETWORK"</span>,</span><span class="ln" data-field="attack_complexity">  <span class="k">"attack_complexity"</span>: <span class="s">"LOW"</span>,</span><span class="ln" data-field="privileges_required">  <span class="k">"privileges_required"</span>: <span class="s">"NONE"</span>,</span><span class="ln" data-field="user_interaction">  <span class="k">"user_interaction"</span>: <span class="s">"NONE"</span>,</span><span class="ln" data-field="scope">  <span class="k">"scope"</span>: <span class="s">"UNCHANGED"</span>,</span><span class="ln" data-field="confidentiality_impact">  <span class="k">"confidentiality_impact"</span>: <span class="s">"HIGH"</span>,</span><span class="ln" data-field="integrity_impact">  <span class="k">"integrity_impact"</span>: <span class="s">"HIGH"</span>,</span><span class="ln" data-field="availability_impact">  <span class="k">"availability_impact"</span>: <span class="s">"HIGH"</span></span><span class="ln">}</span></pre>
+          <div class="code-score"><span>8 metrics → CVSS 3.1</span><b>9.8</b><em>Critical</em></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="l-section mac" id="mac" hidden>
+      <a class="button primary mac-button" id="mac-button" href="/downloads/mac">Download for Mac</a>
+    </section>
+
+    <section class="l-cta">
+      <a href="/login.html?mode=register" id="cta">Start extracting <span>→</span></a>
+    </section>
+  </main>
+
+  <footer class="l-footer">
+    <span>cyber/cve</span>
+    <span>runs locally · no data leaves the server</span>
+    <nav class="footer-links"><a href="#how">How it works</a><a href="#mac">Mac app</a><a href="/docs">API</a><a href="/login.html">Sign in</a></nav>
+  </footer>
+
+  <script src="/rain.js"></script>
+  <script src="/welcome.js"></script>
+</body>
+</html>

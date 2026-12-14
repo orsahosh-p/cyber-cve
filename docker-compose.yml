@@ -1,0 +1,88 @@
+name: cve-lab
+
+x-app: &app
+  build:
+    context: .
+    dockerfile: server/Dockerfile
+  image: cve-lab-api
+  environment:
+    OLLAMA_URL: ${OLLAMA_URL:-http://ollama:11434/api/chat}
+    DATABASE_URL: postgresql+psycopg://cyber:${POSTGRES_PASSWORD:-cyber-local}@db:5432/cyber_cve
+    PUBLIC_URL: ${PUBLIC_URL:-http://localhost:8000}
+  env_file:
+    - path: .env
+      required: false
+
+services:
+  api:
+    <<: *app
+    ports:
+      - "${API_PORT:-8000}:8000"
+    volumes:
+      - ./data/knowledge:/app/data/knowledge
+      - ./data/downloads:/app/data/downloads:ro
+    depends_on:
+      db:
+        condition: service_healthy
+      ollama:
+        condition: service_healthy
+      ollama-pull:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  tools:
+    <<: *app
+    profiles: ["tools"]
+    user: root
+    entrypoint: ["python", "-m"]
+    command: ["scripts.evaluate", "--limit", "10", "--name", "docker"]
+    volumes:
+      - ./data:/app/data
+    depends_on:
+      db:
+        condition: service_healthy
+      ollama:
+        condition: service_healthy
+      ollama-pull:
+        condition: service_completed_successfully
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: cyber
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-cyber-local}
+      POSTGRES_DB: cyber_cve
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cyber -d cyber_cve"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  ollama:
+    image: ollama/ollama:latest
+    volumes:
+      - ollama:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  ollama-pull:
+    image: ollama/ollama:latest
+    environment:
+      OLLAMA_HOST: ollama:11434
+      OLLAMA_MODELS_TO_PULL: ${OLLAMA_MODELS_TO_PULL:-qwen3:1.7b nomic-embed-text}
+    entrypoint: ["/bin/sh", "-c", "for m in $$OLLAMA_MODELS_TO_PULL; do ollama pull $$m || exit 1; done"]
+    depends_on:
+      ollama:
+        condition: service_healthy
+    restart: "no"
+
+volumes:
+  ollama:
+  pgdata:
